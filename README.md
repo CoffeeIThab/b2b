@@ -59,7 +59,7 @@ curl http://127.0.0.1:3000/api/v1/billing/plans | jq
 curl http://127.0.0.1:3000/api/v1/delect/status | jq
 ```
 
-**Переменные:** `PORT` (default `3000`), Delect креды в `server.js` (`DELECT_CREDS`).
+**Переменные окружения:** `PORT` (default `3000`), `DELECT_USERNAME` и `DELECT_PASSWORD` для Delect, опционально `DELECT_BASE_URL` (default `https://delect.ru`) и `DELECT_ENABLED=false` для отключения интеграции. Секреты задавайте в настройках Node-хостинга; не храните их в исходниках. Без учётных данных сервер работает в demo-режиме. Интеграция сейчас ищет позиции по запросу; это не полная выгрузка всего каталога.
 
 **Требования:** Node 20+, без `npm install` (чистый `http`).
 

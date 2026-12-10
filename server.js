@@ -10,24 +10,34 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 
 const seed = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8'));
 
-// ===== DELECT LIVE API INTEGRATION (auto-sync via login/password, no IP download) =====
-const DELECT_BASE = 'https://delect.ru';
-const DELECT_CREDS = { username: 'it-cof@yandex.ru', password: 'Oliva_565656565656' };
+// ===== DELECT LIVE API INTEGRATION =====
+// Credentials must be configured in the host's secret manager, never committed to source.
+const DELECT_BASE = (process.env.DELECT_BASE_URL || 'https://delect.ru').replace(/\/+$/, '');
+const DELECT_CREDS = {
+  username: process.env.DELECT_USERNAME || '',
+  password: process.env.DELECT_PASSWORD || ''
+};
+const delectCredentialsConfigured = Boolean(DELECT_CREDS.username && DELECT_CREDS.password);
+const delectDisabledByEnv = ['0', 'false', 'no'].includes(String(process.env.DELECT_ENABLED || '').toLowerCase());
 let delectState = {
-  enabled: true, // auto-update praises via Delect API
-  token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1OCIsInN2IjoxLCJzaWQiOiJoM1pwY2laWk40eDBCWjU4Y3RCdlNURU5aM2NhakZiUiIsImV4cCI6MTc5NzQwNDY2NX0.cpXPZiTHkBOqPPy7XZJvEfg7Eeh8j68eaw5XYQL5v_A',
-  tokenExp: 1797404665,
-  lastLoginAt: new Date().toISOString(),
+  enabled: delectCredentialsConfigured && !delectDisabledByEnv,
+  token: '',
+  tokenExp: 0,
+  lastLoginAt: null,
   lastSyncAt: null,
   lastSyncCount: 0,
-  lastError: null,
+  lastError: delectCredentialsConfigured ? null : 'missing_credentials',
   liveOffersCount: 0,
-  mode: 'live-proxy' // 'live-proxy' = search проксирует в Delect, 'cache' = фоновый кэш
+  mode: delectCredentialsConfigured && !delectDisabledByEnv ? 'live-proxy' : 'demo'
 };
 let delectLiveCache = new Map(); // key -> {expiresAt, data}
 let delectDistributorsCache = null;
 
 async function delectLogin() {
+  if (!delectCredentialsConfigured) {
+    delectState.lastError = 'missing_credentials';
+    return false;
+  }
   try {
     const body = new URLSearchParams({ username: DELECT_CREDS.username, password: DELECT_CREDS.password }).toString();
     const r = await fetch(DELECT_BASE + '/api/auth/login', {
@@ -54,6 +64,12 @@ async function delectLogin() {
     console.error('[Delect] login failed', e.message);
     return false;
   }
+}
+async function ensureDelectSession() {
+  if (!delectState.enabled || !delectCredentialsConfigured) return false;
+  const expiresSoon = !delectState.tokenExp || (delectState.tokenExp * 1000 - Date.now()) < 600000;
+  if (!delectState.token || expiresSoon) await delectLogin();
+  return Boolean(delectState.token);
 }
 function convertDelectItem(it) {
   // Delect: id, sku, name, v (vendor), d (distributor), q, qn, p, p_ccy, t, td
@@ -85,15 +101,12 @@ function convertDelectItem(it) {
   };
 }
 async function fetchDelectSearch(q, limit=20) {
-  if (!delectState.enabled || !delectState.token) return null;
+  if (!delectState.enabled) return null;
   const cacheKey = 'search:' + (q||'') + ':' + limit;
   const now = Date.now();
   const cached = delectLiveCache.get(cacheKey);
   if (cached && cached.expiresAt > now) return cached.data;
-  // token expiry check (refresh 10min before)
-  if (delectState.tokenExp && (delectState.tokenExp*1000 - now) < 600000) {
-    await delectLogin();
-  }
+  if (!await ensureDelectSession()) return null;
   try {
     const url = DELECT_BASE + '/api/nomenclature/search?q=' + encodeURIComponent(q||'') + '&limit=' + limit;
     const r = await fetch(url, {
@@ -106,6 +119,7 @@ async function fetchDelectSearch(q, limit=20) {
     });
     if (r.status === 401) {
       await delectLogin();
+      if (!delectState.token) throw new Error('reauthentication failed');
       const r2 = await fetch(url, {
         headers: { 'Accept': 'application/json', 'Cookie': 'b2b_auth_token=' + delectState.token, 'Authorization': 'Bearer ' + delectState.token }
       });
@@ -132,6 +146,7 @@ async function fetchDelectSearch(q, limit=20) {
   }
 }
 async function fetchDelectDashboard() {
+  if (!await ensureDelectSession()) return null;
   try {
     const r = await fetch(DELECT_BASE + '/api/dashboard/home?top=10', {
       headers: { 'Accept':'application/json', 'Cookie':'b2b_auth_token='+delectState.token, 'Authorization':'Bearer '+delectState.token }
@@ -501,8 +516,7 @@ const server = http.createServer(async (req, res) => {
           lastSyncAt: delectState.lastSyncAt,
           lastError: delectState.lastError,
           liveOffersCount: delectState.liveOffersCount,
-          tokenExp: delectState.tokenExp,
-          login: DELECT_CREDS.username
+          tokenExp: delectState.tokenExp || null
         },
         pulse: {
           total_offers: livePulse ? livePulse.positions : (774594 + (published.length - seed.offers.length)),
@@ -1179,9 +1193,9 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         enabled: delectState.enabled,
         mode: delectState.mode,
-        login: DELECT_CREDS.username,
-        tokenExp: delectState.tokenExp,
-        tokenExpHuman: new Date(delectState.tokenExp*1000).toISOString(),
+        credentialsConfigured: delectCredentialsConfigured,
+        tokenExp: delectState.tokenExp || null,
+        tokenExpHuman: delectState.tokenExp ? new Date(delectState.tokenExp*1000).toISOString() : null,
         lastSyncAt: delectState.lastSyncAt,
         lastError: delectState.lastError,
         liveOffersCount: delectState.liveOffersCount,
@@ -1191,8 +1205,12 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/v1/delect/toggle' && req.method === 'POST') {
       const body = await parseBody(req);
+      if (body.enabled === true && !delectCredentialsConfigured) {
+        return sendJson(res, 400, { ok: false, enabled: false, error: 'missing_credentials' });
+      }
       if (typeof body.enabled === 'boolean') delectState.enabled = body.enabled;
-      return sendJson(res, 200, { ok: true, enabled: delectState.enabled });
+      delectState.mode = delectState.enabled ? 'live-proxy' : 'demo';
+      return sendJson(res, 200, { ok: true, enabled: delectState.enabled, mode: delectState.mode });
     }
     if (pathname === '/api/v1/delect/sync' && req.method === 'POST') {
       const body = await parseBody(req);
@@ -1222,18 +1240,18 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`CoffeeIT B2B v3.1 Server running on http://0.0.0.0:${PORT}`);
-  console.log(`[Delect] live-proxy enabled for ${DELECT_CREDS.username}, token exp ${new Date(delectState.tokenExp*1000).toLocaleString('ru-RU')}`);
-  // Auto-refresh token every 6h and warm cache with popular queries
+  console.log(`CoffeeIT B2B server running on http://0.0.0.0:${PORT}`);
+  console.log(`[Delect] ${delectState.enabled ? 'live proxy enabled' : 'demo mode; credentials not configured or integration disabled'}`);
+  // Refresh an authenticated session periodically, and warm a few common search queries.
   setInterval(async ()=>{
-    const now = Math.floor(Date.now()/1000);
-    if (delectState.tokenExp - now < 3600) await delectLogin();
-  }, 60*60*1000);
-  // Warm cache after 5s
-  setTimeout(async ()=>{
-    for (const q of ['SSD','DDR5','Xeon','RTX','2U']) {
-      await fetchDelectSearch(q, 10);
+    if (delectState.enabled && (!delectState.tokenExp || delectState.tokenExp - Math.floor(Date.now()/1000) < 3600)) {
+      await delectLogin();
     }
-    console.log('[Delect] warm cache done, size', delectLiveCache.size);
-  }, 5000);
+  }, 60*60*1000);
+  if (delectState.enabled) {
+    setTimeout(async ()=>{
+      for (const q of ['SSD','DDR5','Xeon','RTX','2U']) await fetchDelectSearch(q, 10);
+      console.log('[Delect] warm cache done, size', delectLiveCache.size);
+    }, 5000);
+  }
 });
