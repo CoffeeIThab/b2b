@@ -14,6 +14,7 @@ const appState = {
   selectedCategory: '',
   stockOnly: false,
   groupBySku: true,
+  catalogSort: 'price-asc',
   expandedSkus: new Set(['MZ7L33T8HBLT-00A07']),
   catalogData: { grouped_skus: [], flat_offers: [], total_offers: 0, took_ms: 0, categories: [] },
   specItems: [
@@ -230,8 +231,20 @@ async function fetchCatalog(){
   appState.catalogData=await r.json();
 }
 
+function sortCatalogResults(){
+  const direction=appState.catalogSort==='price-desc'?-1:1;
+  const priceOf=item=>Number(item.price_rub??item.min_price_rub??0);
+  const byPrice=(a,b)=>direction*(priceOf(a)-priceOf(b)) || String(a.name||'').localeCompare(String(b.name||''),'ru');
+  const byStock=(a,b)=>Number(b.total_stock??b.stock_qty??0)-Number(a.total_stock??a.stock_qty??0) || priceOf(a)-priceOf(b);
+  const comparator=appState.catalogSort==='stock-desc'?byStock:byPrice;
+  appState.catalogData.flat_offers.sort(comparator);
+  appState.catalogData.grouped_skus.forEach(group=>group.offers.sort(comparator));
+  appState.catalogData.grouped_skus.sort(comparator);
+}
+
 async function renderBuyerCatalog(main){
   await fetchCatalog();
+  sortCatalogResults();
   const p=appState.boot.pulse;
   const dList=appState.boot.distributors||[];
   const vendors=Array.from(new Set(appState.catalogData.flat_offers.map(o=>o.vendor))).sort();
@@ -304,7 +317,8 @@ async function renderBuyerCatalog(main){
       <div class="cat-chips">${cats.map(c=>`<button class="cat-chip ${appState.selectedCategory===c?'active':''}" onclick="appState.selectedCategory=appState.selectedCategory===c?'':c;renderBuyerCatalog(document.getElementById('main-area'));">${escHtml(c)}</button>`).join('')}<button class="cat-chip ${!appState.selectedCategory?'active':''}" onclick="appState.selectedCategory='';renderBuyerCatalog(document.getElementById('main-area'));">Все категории</button></div>
       <div class="filter-row">
         <div class="filter-left">
-          <select class="select" onchange="appState.selectedVendor=this.value;renderBuyerCatalog(document.getElementById('main-area'));"><option value="">Все вендоры</option>${Array.from(new Set(appState.catalogData.flat_offers.map(o=>o.vendor))).sort().map(v=>`<option value="${v}" ${appState.selectedVendor===v?'selected':''}>${v}</option>`).join('')}</select>
+          <select class="select" aria-label="Сортировка каталога" title="Сортировка результатов" onchange="appState.catalogSort=this.value;renderBuyerCatalog(document.getElementById('main-area'));"><option value="price-asc" ${appState.catalogSort==='price-asc'?'selected':''}>Сначала дешевле</option><option value="price-desc" ${appState.catalogSort==='price-desc'?'selected':''}>Сначала дороже</option><option value="stock-desc" ${appState.catalogSort==='stock-desc'?'selected':''}>Больше в наличии</option></select>
+          <select class="select" aria-label="Фильтр по вендору" onchange="appState.selectedVendor=this.value;renderBuyerCatalog(document.getElementById('main-area'));"><option value="">Все вендоры</option>${Array.from(new Set(appState.catalogData.flat_offers.map(o=>o.vendor))).sort().map(v=>`<option value="${v}" ${appState.selectedVendor===v?'selected':''}>${v}</option>`).join('')}</select>
           <select class="select" onchange="appState.selectedDistributor=this.value;renderBuyerCatalog(document.getElementById('main-area'));"><option value="">Все поставщики (${dList.length})</option>${dList.map(d=>`<option value="${d.slug}" ${appState.selectedDistributor===d.slug?'selected':''}>${escHtml(d.name)}</option>`).join('')}</select>
           <label class="toggle-chip"><input type="checkbox" ${appState.stockOnly?'checked':''} onchange="appState.stockOnly=this.checked;renderBuyerCatalog(document.getElementById('main-area'));" /> Только в наличии</label>
         </div>
