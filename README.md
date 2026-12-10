@@ -4,8 +4,8 @@
 
 ![CoffeeIT B2B](public/styles.css) <!-- OCS Professional light theme -->
 
-**Live demo:** `https://3000-ie0b0s4l2g11jsv0sospj.e2b.app`  
-**Dev-режим (скрыт в финале):** `?dev=1` — открывает API/MCP/Webhooks
+**GitHub Pages:** `https://coffeeithab.github.io/b2b/` (статическая демо-версия)
+**Dev-режим (скрыт в финале):** `?dev=1` — открывает интерфейс API/MCP/Webhooks; реальные API доступны только при запуске Node-сервера.
 
 ---
 
@@ -113,9 +113,10 @@ b2b-delect-next/
 
 ## 📄 Лицензия / Деплой
 
-- Demo: E2B sandbox `https://3000-*.e2b.app`
-- Prod: любой VPS с Node 20, `PORT=3000`, прокси Nginx → `0.0.0.0:3000`
-- GitHub: пуш этой папки как есть — `README.md` рендерится сразу
+- **GitHub Pages:** workflow `.github/workflows/pages.yml` публикует папку `public/` на каждый push в `main`. В настройках репозитория выберите **Settings → Pages → Build and deployment → GitHub Actions**.
+- **Статическая демо-версия:** каталог работает по адресу `https://coffeeithab.github.io/b2b/`; запросы к API перехватываются локальным демо-адаптером, каталог берётся из `public/seed_data.json`. Данные и операции на Pages демонстрационные, вход в Delect, платежи, синхронизация и серверные API там не выполняются.
+- **Полная версия:** Node 20+ (`npm start`) или любой VPS с `PORT=3000`, прокси Nginx → `0.0.0.0:3000`.
+- При обычном запуске `server.js` адаптер Pages отключён; используется серверный API.
 
 ---
 

@@ -1,0 +1,68 @@
+{
+  "fx": {
+    "cbr_usd_rub": 83.7995,
+    "cbr_prev_usd_rub": 83.2502,
+    "cbr_change_pct": 0.66,
+    "updated_at": "2026-12-09T09:00:00+03:00"
+  },
+  "distributors": [
+    {"slug": "Treolan", "name": "Treolan", "fx_markup_pct": 1.5, "verified": true, "b2b_url": "https://b2b.treolan.ru", "warehouse": "Москва (Лобня)", "updated_mins_ago": 8},
+    {"slug": "OCS", "name": "OCS Distribution", "fx_markup_pct": 1.8, "verified": true, "b2b_url": "https://b2b.ocs.ru", "warehouse": "Москва / СПБ", "updated_mins_ago": 14},
+    {"slug": "Merlion", "name": "Merlion", "fx_markup_pct": 1.6, "verified": true, "b2b_url": "https://b2b.merlion.ru", "warehouse": "Красногорск", "updated_mins_ago": 11},
+    {"slug": "Netlab", "name": "Netlab", "fx_markup_pct": 1.2, "verified": true, "b2b_url": "https://nld.netlab.ru", "warehouse": "Москва", "updated_mins_ago": 5},
+    {"slug": "3Logic", "name": "3Logic Group", "fx_markup_pct": 1.4, "verified": true, "b2b_url": "https://3logic.ru", "warehouse": "Москва", "updated_mins_ago": 19},
+    {"slug": "Getsy", "name": "Getsy", "fx_markup_pct": 2.0, "verified": true, "b2b_url": "https://b2b.getsy.ru", "warehouse": "Москва", "updated_mins_ago": 22},
+    {"slug": "Xcom-Shop", "name": "Xcom-Shop B2B", "fx_markup_pct": 2.2, "verified": true, "b2b_url": "https://xcom-shop.ru", "warehouse": "Долгопрудный", "updated_mins_ago": 27},
+    {"slug": "AnLan", "name": "AnLan", "fx_markup_pct": 1.0, "verified": true, "b2b_url": "https://anlan.ru", "warehouse": "Москва", "updated_mins_ago": 16},
+    {"slug": "ComputeX", "name": "ComputeX", "fx_markup_pct": 1.5, "verified": true, "b2b_url": "https://usn.ru/price/", "warehouse": "Москва", "updated_mins_ago": 31},
+    {"slug": "Partner-Demo", "name": "ООО «ИТ-Коф Поставка» (Ваш прайс)", "fx_markup_pct": 1.0, "verified": true, "b2b_url": "https://it-cof.ru", "warehouse": "Москва (Юг)", "updated_mins_ago": 2}
+  ],
+  "offers": [
+    {"id": 1001, "sku": "MZ7L33T8HBLT-00A07", "name": "Твердотельный накопитель Samsung Enterprise SSD PM893 3.84TB, 2.5\" SATA 6Gb/s, 3D TLC, 1 DWPD, OEM", "vendor": "Samsung", "category": "SSD серверные", "distributor": "Treolan", "price": 2370.00, "currency": "USD", "vat_included": true, "stock_qty": 120, "stock_raw": "много", "transit_qty": 40, "transit_date": "2026-12-22", "updated_mins_ago": 8},
+    {"id": 1002, "sku": "MZ7L33T8HBLT-00A07", "name": "Накопитель SSD Samsung PM893 3.84TB SATA 6Gb/s TLC 560/530MB/s IOPS 98K/31K", "vendor": "Samsung", "category": "SSD серверные", "distributor": "Xcom-Shop", "price": 2439.61, "currency": "USD", "vat_included": true, "stock_qty": 65, "stock_raw": "++++++", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 27},
+    {"id": 1003, "sku": "MZ7L33T8HBLT-00A07", "name": "Твердотельный накопитель Samsung SSD PM893, 3840GB, 2.5\" 7mm, SATA3, 3D TLC, DWPD 1", "vendor": "Samsung", "category": "SSD серверные", "distributor": "OCS", "price": 2490.00, "currency": "USD", "vat_included": true, "stock_qty": 105, "stock_raw": "100+", "transit_qty": 80, "transit_date": "2026-12-25", "updated_mins_ago": 14},
+    {"id": 1004, "sku": "MZ7L33T8HBLT-00A07", "name": "Твердотельный накопитель Samsung SSD PM893, 3840GB, 2.5\" 7mm, SATA3, 3D TLC", "vendor": "Samsung", "category": "SSD серверные", "distributor": "Getsy", "price": 2490.00, "currency": "USD", "vat_included": true, "stock_qty": 100, "stock_raw": "100+", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 22},
+    {"id": 1005, "sku": "MZ7L33T8HBLT-00A07", "name": "Накопитель SSD MZ7L33T8HBLT-00A07 2.5\", 3840GB, Samsung PM893, SATA 6 Гб/с", "vendor": "Samsung", "category": "SSD серверные", "distributor": "AnLan", "price": 2542.82, "currency": "USD", "vat_included": true, "stock_qty": 24, "stock_raw": "в наличии", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 16},
+    {"id": 1006, "sku": "MZ7L33T8HBLT-00A07", "name": "Твердотельный накопитель SSD Samsung Enterprise PM893 3840GB 2.5\" SATA 6 Гб/с", "vendor": "Samsung", "category": "SSD серверные", "distributor": "3Logic", "price": 2750.00, "currency": "USD", "vat_included": true, "stock_qty": 1, "stock_raw": "1", "transit_qty": 25, "transit_date": "2026-12-19", "updated_mins_ago": 19},
+    {"id": 1007, "sku": "MZ7L33T8HBLT-00A07", "name": "SSD Samsung PM893 3.84TB SATA 2.5\" Enterprise (прямая квота со склада)", "vendor": "Samsung", "category": "SSD серверные", "distributor": "Partner-Demo", "price": 2345.00, "currency": "USD", "vat_included": true, "stock_qty": 18, "stock_raw": "18", "transit_qty": 30, "transit_date": "2026-12-18", "updated_mins_ago": 2},
+
+    {"id": 1008, "sku": "MZ7L31T9HBLT-00A07", "name": "Твердотельный накопитель Samsung PM893 1.92TB 2.5\" SATA 6Gb/s 3D TLC 1 DWPD OEM", "vendor": "Samsung", "category": "SSD серверные", "distributor": "Netlab", "price": 1190.00, "currency": "USD", "vat_included": true, "stock_qty": 44, "stock_raw": "44", "transit_qty": 20, "transit_date": "2026-12-20", "updated_mins_ago": 5},
+    {"id": 1009, "sku": "MZ7L31T9HBLT-00A07", "name": "Накопитель SSD Samsung PM893 1.92TB SATA 2.5\" Enterprise OEM", "vendor": "Samsung", "category": "SSD серверные", "distributor": "Treolan", "price": 1215.00, "currency": "USD", "vat_included": true, "stock_qty": 80, "stock_raw": "много", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 8},
+    {"id": 1010, "sku": "MZ7L31T9HBLT-00A07", "name": "SSD Samsung PM893 1.92TB SATA 2.5\" (партнёрский склад)", "vendor": "Samsung", "category": "SSD серверные", "distributor": "Partner-Demo", "price": 1205.00, "currency": "USD", "vat_included": true, "stock_qty": 12, "stock_raw": "12", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 2},
+
+    {"id": 1011, "sku": "CSE-825TQC-R802LPB", "name": "Корпус серверный Supermicro SuperChassis 2U 825TQC-R802LPB, 8x3.5\" Hot-Swap SAS3/SATA3, 2x800W Platinum", "vendor": "Supermicro", "category": "Платформы и корпуса", "distributor": "Treolan", "price": 1381.00, "currency": "USD", "vat_included": true, "stock_qty": 8, "stock_raw": "<10", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 8},
+    {"id": 1012, "sku": "CSE-825TQC-R802LPB", "name": "Платформа Supermicro 2U SuperChassis CSE-825TQC-R802LPB 2x800W Redundant PSU", "vendor": "Supermicro", "category": "Платформы и корпуса", "distributor": "3Logic", "price": 1395.00, "currency": "USD", "vat_included": true, "stock_qty": 35, "stock_raw": "много", "transit_qty": 10, "transit_date": "2026-12-24", "updated_mins_ago": 19},
+    {"id": 1013, "sku": "CSE-825TQC-R802LPB", "name": "Корпус Supermicro 2U CSE-825TQC-R802LPB 8xLFF Hot-Swap 2x800W", "vendor": "Supermicro", "category": "Платформы и корпуса", "distributor": "Partner-Demo", "price": 1369.00, "currency": "USD", "vat_included": true, "stock_qty": 4, "stock_raw": "4", "transit_qty": 6, "transit_date": "2026-12-21", "updated_mins_ago": 2},
+
+    {"id": 1014, "sku": "SRKX0", "name": "Процессор Intel Xeon Gold 6334 (3.60-3.70GHz, 8C/16T, 18MB, LGA4189, 165W) CD8068904657601", "vendor": "Intel", "category": "Процессоры серверные", "distributor": "Treolan", "price": 1529.55, "currency": "USD", "vat_included": true, "stock_qty": 22, "stock_raw": "много", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 8},
+    {"id": 1015, "sku": "SRKX0", "name": "CPU Intel Xeon Gold 6334 8C/16T 3.6GHz LGA4189 Tray", "vendor": "Intel", "category": "Процессоры серверные", "distributor": "OCS", "price": 1560.00, "currency": "USD", "vat_included": true, "stock_qty": 14, "stock_raw": "10+", "transit_qty": 12, "transit_date": "2026-12-23", "updated_mins_ago": 14},
+
+    {"id": 1016, "sku": "CD8068904656601", "name": "Процессор Intel Xeon Silver 4316 Ice Lake 20C/40T 2.3-3.4GHz (LGA4189, L3 30MB, 150W) Tray", "vendor": "Intel", "category": "Процессоры серверные", "distributor": "Xcom-Shop", "price": 88139.00, "currency": "RUB", "vat_included": true, "stock_qty": 12, "stock_raw": "++", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 27},
+    {"id": 1017, "sku": "CD8068904656601", "name": "Процессор серверный Intel Xeon Silver 4316 (20C/40T, 2.3GHz, LGA4189) OEM", "vendor": "Intel", "category": "Процессоры серверные", "distributor": "Merlion", "price": 86400.00, "currency": "RUB", "vat_included": true, "stock_qty": 7, "stock_raw": "7", "transit_qty": 20, "transit_date": "2026-12-19", "updated_mins_ago": 11},
+
+    {"id": 1018, "sku": "M321R8GA0BB0-CQK", "name": "Оперативная память серверная Samsung 64GB DDR5-4800 ECC REG RDIMM 2Rx4 PC5-38400B-R", "vendor": "Samsung", "category": "Память серверная ECC", "distributor": "Netlab", "price": 3840.00, "currency": "USD", "vat_included": true, "stock_qty": 32, "stock_raw": "32", "transit_qty": 64, "transit_date": "2026-12-20", "updated_mins_ago": 5},
+    {"id": 1019, "sku": "M321R8GA0BB0-CQK", "name": "Модуль памяти Samsung DDR5 64GB 4800MHz ECC Registered RDIMM", "vendor": "Samsung", "category": "Память серверная ECC", "distributor": "Treolan", "price": 3790.00, "currency": "USD", "vat_included": true, "stock_qty": 16, "stock_raw": "16", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 8},
+    {"id": 1020, "sku": "M321R8GA0BB0-CQK", "name": "Samsung 64GB DDR5-4800 RDIMM ECC REG (M321R8GA0BB0-CQK)", "vendor": "Samsung", "category": "Память серверная ECC", "distributor": "Partner-Demo", "price": 3890.00, "currency": "USD", "vat_included": true, "stock_qty": 24, "stock_raw": "24", "transit_qty": 40, "transit_date": "2026-12-17", "updated_mins_ago": 2},
+
+    {"id": 1021, "sku": "R5516G4800U1S-U", "name": "Память DDR5 16GB 4800MHz AMD Radeon R5 PC5-38400 CL40 UDIMM Ret", "vendor": "AMD", "category": "Оперативная память", "distributor": "Merlion", "price": 26949.92, "currency": "RUB", "vat_included": true, "stock_qty": 18, "stock_raw": "18", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 11},
+    {"id": 1022, "sku": "R5516G4800U1S-U", "name": "AMD DDR5 DIMM 16GB 4800 MT/s R5516G4800U1S-U", "vendor": "AMD", "category": "Оперативная память", "distributor": "Netlab", "price": 289.00, "currency": "USD", "vat_included": true, "stock_qty": 29, "stock_raw": "29", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 5},
+
+    {"id": 1023, "sku": "AOC-S3008L-L8E", "name": "RAID/HBA контроллер Supermicro AOC-S3008L-L8E SAS3 12Gb/s 8-port PCIe 3.0 x8 (LSI 3008 IT/IR)", "vendor": "Supermicro", "category": "RAID и HBA контроллеры", "distributor": "3Logic", "price": 345.00, "currency": "USD", "vat_included": true, "stock_qty": 19, "stock_raw": "19", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 19},
+    {"id": 1024, "sku": "AOC-S3008L-L8E", "name": "Контроллер SAS Supermicro AOC-S3008L-L8E 8-port 12Gb/s", "vendor": "Supermicro", "category": "RAID и HBA контроллеры", "distributor": "Treolan", "price": 352.00, "currency": "USD", "vat_included": true, "stock_qty": 9, "stock_raw": "9", "transit_qty": 15, "transit_date": "2026-12-26", "updated_mins_ago": 8},
+
+    {"id": 1025, "sku": "MCX623106AN-CDAT", "name": "Сетевой адаптер NVIDIA Mellanox ConnectX-6 Dx EN 100GbE Dual-port QSFP56 PCIe 4.0 x16", "vendor": "NVIDIA / Mellanox", "category": "Сетевые адаптеры", "distributor": "OCS", "price": 1140.00, "currency": "USD", "vat_included": true, "stock_qty": 6, "stock_raw": "6", "transit_qty": 20, "transit_date": "2026-12-28", "updated_mins_ago": 14},
+    {"id": 1026, "sku": "MCX623106AN-CDAT", "name": "Сетевая карта Mellanox ConnectX-6 Dx 2x100GbE QSFP56 PCIe4.0", "vendor": "NVIDIA / Mellanox", "category": "Сетевые адаптеры", "distributor": "Partner-Demo", "price": 1115.00, "currency": "USD", "vat_included": true, "stock_qty": 5, "stock_raw": "5", "transit_qty": 10, "transit_date": "2026-12-19", "updated_mins_ago": 2},
+
+    {"id": 1027, "sku": "SMT3000RMI2U", "name": "ИБП APC Smart-UPS 3000VA LCD RM 2U 230V (SMT3000RMI2U)", "vendor": "APC", "category": "ИБП", "distributor": "Merlion", "price": 214500.00, "currency": "RUB", "vat_included": true, "stock_qty": 4, "stock_raw": "4", "transit_qty": 8, "transit_date": "2026-12-27", "updated_mins_ago": 11},
+    {"id": 1028, "sku": "SMT3000RMI2U", "name": "Источник бесперебойного питания APC Smart-UPS 3000VA 2U Rackmount", "vendor": "APC", "category": "ИБП", "distributor": "Netlab", "price": 2480.00, "currency": "USD", "vat_included": true, "stock_qty": 11, "stock_raw": "10+", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 5},
+
+    {"id": 1029, "sku": "CRS326-24S+2Q+RM", "name": "Коммутатор MikroTik CRS326-24S+2Q+RM, L3, 24xSFP+ 10G, 2xQSFP+ 40G, 1U Rackmount, Dual PSU", "vendor": "MikroTik", "category": "Коммутаторы", "distributor": "AnLan", "price": 625.00, "currency": "USD", "vat_included": true, "stock_qty": 27, "stock_raw": "много", "transit_qty": 0, "transit_date": "", "updated_mins_ago": 16},
+    {"id": 1030, "sku": "CRS326-24S+2Q+RM", "name": "Коммутатор управляемый MikroTik CRS326-24S+2Q+RM 24x10G SFP+ 2x40G", "vendor": "MikroTik", "category": "Коммутаторы", "distributor": "ComputeX", "price": 54900.00, "currency": "RUB", "vat_included": true, "stock_qty": 9, "stock_raw": "9", "transit_qty": 15, "transit_date": "2026-12-22", "updated_mins_ago": 31}
+  ],
+  "missed_demand": [
+    {"sku": "P28352-B21", "query_name": "HPE 3.84TB SAS 12G Read Intensive SFF SSD", "searches_7d": 84, "avg_qty_requested": 8, "active_offers": 0},
+    {"sku": "HUS728T8TALE6L4", "query_name": "Ultrastar DC HC320 8TB SATA Enterprise HDD", "searches_7d": 61, "avg_qty_requested": 12, "active_offers": 1},
+    {"sku": "9560-16I", "query_name": "Broadcom MegaRAID 9560-16i Tri-Mode PCIe 4.0 RAID", "searches_7d": 49, "avg_qty_requested": 3, "active_offers": 0},
+    {"sku": "X710-DA2", "query_name": "Intel Ethernet Converged Network Adapter X710-DA2 2x10GbE SFP+", "searches_7d": 112, "avg_qty_requested": 6, "active_offers": 1}
+  ]
+}
