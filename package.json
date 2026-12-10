@@ -1,0 +1,13 @@
+{
+  "name": "coffeeit-b2b",
+  "version": "3.3.0",
+  "description": "CoffeeIT B2B Platform — Final без режима разработчика, 3 дня демо, 60k/год 16k/мес",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["b2b","delect","coffeeit","marketplace","paywall"],
+  "license": "MIT"
+}
